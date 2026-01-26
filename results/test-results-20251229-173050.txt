@@ -1,0 +1,82 @@
+
+============================================================
+  6G OPENRAN LITE - BASIC FUNCTIONALITY TEST
+  2025-12-29 17:30:50
+============================================================
+
+==================================================
+  Checking Dependencies
+==================================================
+✓ numpy installed
+✓ pyyaml installed
+✓ scikit-learn installed
+✓ PyTorch (CPU) installed
+
+==================================================
+  Memory Check
+==================================================
+  MemTotal: 7.45 GB
+  MemAvailable: 2.84 GB
+
+==================================================
+  Loading Configuration
+==================================================
+✓ Configuration loaded: 6g-openran-lite
+  Mode: lightweight
+  Max Memory: 6GB
+  CPU Cores: 4
+
+==================================================
+  Simulating Basic RAN
+==================================================
+
+Simulating 5 users with 25 RBs...
+Channel Quality Indicators: [ 1 12  8  3  3]
+Allocated RBs per user: [ 0 11  7  2  2]
+Total allocated: 22/25 RBs
+Estimated throughput (Mbps): [ 0. 66. 28.  3.  3.]
+Total throughput: 100.00 Mbps
+
+==================================================
+  Simulating 5G Core Network
+==================================================
+
+Registering 5 UEs...
+  ✓ UE-001 registered (IMSI: 001010000000001)
+  ✓ UE-002 registered (IMSI: 001010000000002)
+  ✓ UE-003 registered (IMSI: 001010000000003)
+  ✓ UE-004 registered (IMSI: 001010000000004)
+  ✓ UE-005 registered (IMSI: 001010000000005)
+
+Establishing PDU sessions...
+  ✓ PDU Session for UE-001 - IP: 10.45.0.2
+  ✓ PDU Session for UE-002 - IP: 10.45.0.3
+  ✓ PDU Session for UE-003 - IP: 10.45.0.4
+  ✓ PDU Session for UE-004 - IP: 10.45.0.5
+  ✓ PDU Session for UE-005 - IP: 10.45.0.6
+
+==================================================
+  Testing Simple DQN Model
+==================================================
+✓ Model created: 100 -> 64 -> 64 -> 50
+✓ Forward pass successful
+  Input shape: torch.Size([8, 100])
+  Output shape: torch.Size([8, 50])
+  Total parameters: 13,874
+
+============================================================
+  TEST SUMMARY
+============================================================
+  Dependencies: ✓ PASSED
+  Memory: ✓ PASSED
+  Configuration: ✓ PASSED
+  RAN Simulation: ✓ PASSED
+  Core Network: ✓ PASSED
+  DQN Model: ✓ PASSED
+
+  Total: 6/6 tests passed
+
+✓ All tests passed! System ready for lightweight use.
+
+============================================================
+[W1229 17:30:52.772457299 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())

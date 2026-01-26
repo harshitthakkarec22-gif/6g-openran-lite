@@ -1,0 +1,170 @@
+======================================================================
+  6G OPENRAN LITE - SETUP REPORT
+  Generated: 2025-12-29 17:33:51
+======================================================================
+
+======================================================================
+  SYSTEM INFORMATION
+======================================================================
+  Hostname: harshit-HP-Laptop-14s-dr1xxx
+  Os: Linux
+  Os Release: 6.8.0-90-generic
+  Architecture: x86_64
+  Processor: x86_64
+  Python Version: 3.10.12
+  Timestamp: 2025-12-29T17:33:51.443431
+  Cpu Model: Intel(R) Core(TM) i5-1035G1 CPU @ 1.00GHz
+  Memory Total Gb: 7.45
+  Memory Available Gb: 3.24
+
+======================================================================
+  CONFIGURATION
+======================================================================
+  System Name: 6g-openran-lite
+  Mode: lightweight
+  Max Memory: 6 GB
+  CPU Cores: 4
+  GPU Enabled: False
+
+  Enabled Models:
+    ✓ DQN
+    ✓ LSTM
+
+======================================================================
+  KEY PACKAGE VERSIONS
+======================================================================
+  torch               : 2.9.1
+  numpy               : 2.2.6
+  scipy               : 1.15.3
+  pandas              : 2.3.3
+  matplotlib          : 3.10.8
+  scikit-learn        : 1.7.2
+  gym                 : 0.26.2
+  gymnasium           : 1.2.3
+  pytest              : 9.0.2
+  pyyaml              : Not installed
+
+======================================================================
+  TEST RESULTS
+======================================================================
+
+Running tests...
+✓ All tests PASSED
+
+
+============================================================
+  6G OPENRAN LITE - BASIC FUNCTIONALITY TEST
+  2025-12-29 17:33:51
+============================================================
+
+==================================================
+  Checking Dependencies
+==================================================
+✓ numpy installed
+✓ pyyaml installed
+✓ scikit-learn installed
+✓ PyTorch (CPU) installed
+
+==================================================
+  Memory Check
+==================================================
+  MemTotal: 7.45 GB
+  MemAvailable: 2.89 GB
+
+==================================================
+  Loading Configuration
+==================================================
+✓ Configuration loaded: 6g-openran-lite
+  Mode: lightweight
+  Max Memory: 6GB
+  CPU Cores: 4
+
+==================================================
+  Simulating Basic RAN
+==================================================
+
+Simulating 5 users with 25 RBs...
+Channel Quality Indicators: [10  6  5  3  4]
+Allocated RBs per user: [8 5 4 2 3]
+Total allocated: 22/25 RBs
+Estimated throughput (Mbps): [40. 15. 10.  3.  6.]
+Total throughput: 74.00 Mbps
+
+==================================================
+  Simulating 5G Core Network
+==================================================
+
+Registering 5 UEs...
+  ✓ UE-001 registered (IMSI: 001010000000001)
+  ✓ UE-002 registered (IMSI: 001010000000002)
+  ✓ UE-003 registered (IMSI: 001010000000003)
+  ✓ UE-004 registered (IMSI: 001010000000004)
+  ✓ UE-005 registered (IMSI: 001010000000005)
+
+Establishing PDU sessions...
+  ✓ PDU Session for UE-001 - IP: 10.45.0.2
+  ✓ PDU Session for UE-002 - IP: 10.45.0.3
+  ✓ PDU Session for UE-003 - IP: 10.45.0.4
+  ✓ PDU Session for UE-004 - IP: 10.45.0.5
+  ✓ PDU Session for UE-005 - IP: 10.45.0.6
+
+==================================================
+  Testing Simple DQN Model
+==================================================
+✓ Model created: 100 -> 64 -> 64 -> 50
+✓ Forward pass successful
+  Input shape: torch.Size([8, 100])
+  Output shape: torch.Size([8, 50])
+  Total parameters: 13,874
+
+============================================================
+  TEST SUMMARY
+============================================================
+  Dependencies: ✓ PASSED
+  Memory: ✓ PASSED
+  Configuration: ✓ PASSED
+  RAN Simulation: ✓ PASSED
+  Core Network: ✓ PASSED
+  DQN Model: ✓ PASSED
+
+  Total: 6/6 tests passed
+
+✓ All tests passed! System ready for lightweight use.
+
+============================================================
+
+
+======================================================================
+  FILE STRUCTURE
+======================================================================
+total 64K
+-rw-rw-r-- 1 harshit harshit 3.2K Dec 29 16:24 config-lite.yaml
+drwxrwxr-x 2 harshit harshit 4.0K Dec 29 17:23 configs
+drwxrwxr-x 2 harshit harshit 4.0K Dec 29 17:23 data
+-rwxrwxr-x 1 harshit harshit 6.3K Dec 29 17:32 generate-report.py
+drwxrwxr-x 2 harshit harshit 4.0K Dec 29 17:23 logs
+drwxrwxr-x 3 harshit harshit 4.0K Dec 29 17:23 models
+-rw-rw-r-- 1 harshit harshit 4.6K Dec 29 16:24 README.md
+-rw-rw-r-- 1 harshit harshit  594 Dec 29 17:11 requirements-lite.txt
+drwxrwxr-x 2 harshit harshit 4.0K Dec 29 17:23 results
+-rwxrwxr-x 1 harshit harshit 3.5K Dec 29 17:10 setup-lite.sh
+-rw-rw-r-- 1 harshit harshit    0 Dec 29 17:33 setup-report.txt
+-rw-rw-r-- 1 harshit harshit 7.0K Dec 29 16:24 test-basic.py
+-rw-rw-r-- 1 harshit harshit 2.7K Dec 29 17:30 test-results-20251229-173050.txt
+drwxrwxr-x 6 harshit harshit 4.0K Dec 29 17:20 venv
+
+
+======================================================================
+  SUMMARY
+======================================================================
+  Setup Date: 2025-12-29
+  System: Intel(R) Core(TM) i5-1035G1 CPU @ 1.00GHz
+  RAM: 7.45 GB
+  Python: 3.10.12
+  PyTorch: 2.9.1
+  Tests Passed: YES
+  Status: READY FOR USE
+======================================================================
+
+JSON report saved to: setup-report.json
+Full report saved to: setup-report.txt

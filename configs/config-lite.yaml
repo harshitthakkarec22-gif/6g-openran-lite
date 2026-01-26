@@ -1,0 +1,150 @@
+# 6G OPENRAN Lite Configuration
+# Optimized for 8GB RAM, i5 CPU
+# Reduced parameters for resource-constrained environments
+
+system:
+  name: "6g-openran-lite"
+  mode: "lightweight"
+  max_memory_gb: 6  # Reserve 2GB for OS
+  cpu_cores: 4
+  use_gpu: false
+
+# Core Network Configuration (Minimal)
+core:
+  enabled: true
+  components:
+    amf:
+      enabled: true
+      max_ues: 10  # Reduced from 100
+      threads: 2
+    smf:
+      enabled: true
+      max_sessions: 10
+      threads: 2
+    upf:
+      enabled: true
+      throughput_mbps: 100  # Reduced from 1000
+      threads: 2
+    # Disable heavy components for now
+    udm:
+      enabled: false
+    ausf:
+      enabled: false
+    pcf:
+      enabled: false
+
+# RAN Configuration (Minimal)
+ran:
+  enabled: true
+  components:
+    cu:
+      enabled: true
+      max_connections: 5
+      threads: 1
+    du:
+      enabled: true
+      resource_blocks: 25  # Reduced from 100
+      threads: 1
+    ru:
+      enabled: false  # Disable radio unit for simulation
+
+# RIC Configuration (Lightweight)
+ric:
+  near_rt_ric:
+    enabled: true
+    control_loop_ms: 20  # Relaxed from 10ms
+    max_xapps: 2
+    memory_limit_mb: 512
+  
+  non_rt_ric:
+    enabled: false  # Disable for lightweight setup
+
+# AI/ML Models (Minimal Configuration)
+models:
+  # DQN Resource Allocator (Reduced)
+  dqn:
+    enabled: true
+    state_dim: 100  # Reduced from 402
+    action_dim: 50  # Reduced from 500
+    hidden_dim: 64  # Reduced from 256
+    memory_size: 5000  # Reduced from 100000
+    batch_size: 16  # Reduced from 64
+    learning_rate: 0.001
+    gamma: 0.99
+    epsilon_start: 1.0
+    epsilon_end: 0.01
+    epsilon_decay: 0.995
+    target_update_freq: 100
+    device: "cpu"
+
+  # LSTM Traffic Predictor (Reduced)
+  lstm:
+    enabled: true
+    input_dim: 9  # Reduced from 18
+    hidden_dim: 32  # Reduced from 128
+    num_layers: 2  # Reduced from 3
+    sequence_length: 10
+    prediction_horizon: 5  # Reduced from 10
+    batch_size: 8  # Reduced from 32
+    learning_rate: 0.001
+    device: "cpu"
+
+  # PPO Scheduler (Disabled for lite)
+  ppo:
+    enabled: false
+
+  # Transformer Beam Predictor (Disabled for lite)
+  transformer:
+    enabled: false
+
+# Training Configuration
+training:
+  max_episodes: 500  # Reduced from 1000
+  eval_frequency: 50
+  save_frequency: 100
+  early_stopping_patience: 50
+  num_workers: 0  # No parallel workers
+  use_tensorboard: false  # Disable to save memory
+
+# Network Slicing (Simplified)
+slicing:
+  enabled: true
+  slices:
+    embb:
+      enabled: true
+      bandwidth_mhz: 50  # Reduced
+      priority: 1
+    urllc:
+      enabled: true
+      bandwidth_mhz: 20  # Reduced
+      priority: 3
+    mmtc:
+      enabled: false  # Disable for lite
+
+# Monitoring (Minimal)
+monitoring:
+  enabled: true
+  log_level: "INFO"
+  metrics_interval_s: 10
+  save_logs: true
+  log_dir: "./logs"
+  
+  # Disable heavy monitoring
+  prometheus: false
+  grafana: false
+  elk_stack: false
+
+# Simulation Parameters
+simulation:
+  duration_s: 60  # Short simulation
+  users: 5  # Reduced from 100
+  traffic_model: "simple"
+  channel_model: "basic"
+  mobility: false  # Disable mobility for lite
+
+# Resource Limits
+limits:
+  max_memory_per_process_mb: 1024
+  max_cpu_percent: 80
+  io_priority: "normal"
+  network_buffer_kb: 512

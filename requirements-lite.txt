@@ -1,0 +1,35 @@
+# Lightweight requirements for 8GB RAM setup
+# Core functionality only - optimized for limited resources
+
+# Minimal Deep Learning (CPU only)
+torch>=2.0.0
+
+# Basic RL (lightweight)
+gym>=0.26.0
+gymnasium>=0.29.0
+
+# Scientific Computing (essential only)
+numpy>=1.24.0
+scipy>=1.10.0
+pandas>=2.0.0
+
+# Visualization (lightweight)
+matplotlib>=3.7.0
+
+# ML Utilities (essential)
+scikit-learn>=1.3.0
+
+# Configuration
+pyyaml>=6.0
+
+# Network Simulation (lightweight)
+scapy>=2.5.0
+
+# Testing
+pytest>=7.3.0
+
+# Monitoring (optional - comment out if not needed)
+# tensorboard>=2.13.0
+
+# Utilities
+tqdm>=4.65.0

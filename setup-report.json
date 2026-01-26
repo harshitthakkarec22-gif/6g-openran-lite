@@ -1,0 +1,180 @@
+{
+  "generated": "2025-12-29T17:33:54.128439",
+  "system": {
+    "hostname": "harshit-HP-Laptop-14s-dr1xxx",
+    "os": "Linux",
+    "os_release": "6.8.0-90-generic",
+    "architecture": "x86_64",
+    "processor": "x86_64",
+    "python_version": "3.10.12",
+    "timestamp": "2025-12-29T17:33:51.443431",
+    "cpu_model": "Intel(R) Core(TM) i5-1035G1 CPU @ 1.00GHz",
+    "memory_total_gb": 7.45,
+    "memory_available_gb": 3.24
+  },
+  "config": {
+    "system": {
+      "name": "6g-openran-lite",
+      "mode": "lightweight",
+      "max_memory_gb": 6,
+      "cpu_cores": 4,
+      "use_gpu": false
+    },
+    "core": {
+      "enabled": true,
+      "components": {
+        "amf": {
+          "enabled": true,
+          "max_ues": 10,
+          "threads": 2
+        },
+        "smf": {
+          "enabled": true,
+          "max_sessions": 10,
+          "threads": 2
+        },
+        "upf": {
+          "enabled": true,
+          "throughput_mbps": 100,
+          "threads": 2
+        },
+        "udm": {
+          "enabled": false
+        },
+        "ausf": {
+          "enabled": false
+        },
+        "pcf": {
+          "enabled": false
+        }
+      }
+    },
+    "ran": {
+      "enabled": true,
+      "components": {
+        "cu": {
+          "enabled": true,
+          "max_connections": 5,
+          "threads": 1
+        },
+        "du": {
+          "enabled": true,
+          "resource_blocks": 25,
+          "threads": 1
+        },
+        "ru": {
+          "enabled": false
+        }
+      }
+    },
+    "ric": {
+      "near_rt_ric": {
+        "enabled": true,
+        "control_loop_ms": 20,
+        "max_xapps": 2,
+        "memory_limit_mb": 512
+      },
+      "non_rt_ric": {
+        "enabled": false
+      }
+    },
+    "models": {
+      "dqn": {
+        "enabled": true,
+        "state_dim": 100,
+        "action_dim": 50,
+        "hidden_dim": 64,
+        "memory_size": 5000,
+        "batch_size": 16,
+        "learning_rate": 0.001,
+        "gamma": 0.99,
+        "epsilon_start": 1.0,
+        "epsilon_end": 0.01,
+        "epsilon_decay": 0.995,
+        "target_update_freq": 100,
+        "device": "cpu"
+      },
+      "lstm": {
+        "enabled": true,
+        "input_dim": 9,
+        "hidden_dim": 32,
+        "num_layers": 2,
+        "sequence_length": 10,
+        "prediction_horizon": 5,
+        "batch_size": 8,
+        "learning_rate": 0.001,
+        "device": "cpu"
+      },
+      "ppo": {
+        "enabled": false
+      },
+      "transformer": {
+        "enabled": false
+      }
+    },
+    "training": {
+      "max_episodes": 500,
+      "eval_frequency": 50,
+      "save_frequency": 100,
+      "early_stopping_patience": 50,
+      "num_workers": 0,
+      "use_tensorboard": false
+    },
+    "slicing": {
+      "enabled": true,
+      "slices": {
+        "embb": {
+          "enabled": true,
+          "bandwidth_mhz": 50,
+          "priority": 1
+        },
+        "urllc": {
+          "enabled": true,
+          "bandwidth_mhz": 20,
+          "priority": 3
+        },
+        "mmtc": {
+          "enabled": false
+        }
+      }
+    },
+    "monitoring": {
+      "enabled": true,
+      "log_level": "INFO",
+      "metrics_interval_s": 10,
+      "save_logs": true,
+      "log_dir": "./logs",
+      "prometheus": false,
+      "grafana": false,
+      "elk_stack": false
+    },
+    "simulation": {
+      "duration_s": 60,
+      "users": 5,
+      "traffic_model": "simple",
+      "channel_model": "basic",
+      "mobility": false
+    },
+    "limits": {
+      "max_memory_per_process_mb": 1024,
+      "max_cpu_percent": 80,
+      "io_priority": "normal",
+      "network_buffer_kb": 512
+    }
+  },
+  "packages": {
+    "gym": "0.26.2",
+    "gymnasium": "1.2.3",
+    "matplotlib": "3.10.8",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "pytest": "9.0.2",
+    "scikit-learn": "1.7.2",
+    "scipy": "1.15.3",
+    "torch": "2.9.1"
+  },
+  "test_result": {
+    "success": true,
+    "returncode": 0
+  }
+}
