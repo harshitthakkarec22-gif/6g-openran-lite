@@ -38,7 +38,7 @@ cp ../configs/config-lite.yaml ./configs/
 
 ## What's Included
 
-### ✅ Enabled Features (Lite Mode)
+###  Enabled Features (Lite Mode)
 
 - **Core Network**: AMF, SMF, UPF (5-10 UEs)
 - **RAN**: CU, DU (25 resource blocks)
@@ -49,7 +49,7 @@ cp ../configs/config-lite.yaml ./configs/
 - **Network Slicing**: eMBB, URLLC only
 - **Basic Monitoring**: Logs and simple metrics
 
-### ⚠️ Disabled Features (Too Heavy)
+###  Disabled Features (Too Heavy)
 
 - Non-RT RIC
 - PPO Scheduler
@@ -195,14 +195,14 @@ When you get access to better hardware:
 
 ## Performance Expectations
 
-### What Works Well ✅
+### What Works 
 - Learning and studying code
 - Small simulations (5-10 users)
 - Individual component testing
 - Basic AI model training
 - Configuration experiments
 
-### What May Struggle ⚠️
+### What May Struggle
 - Large-scale simulations (100+ users)
 - Full stack deployment
 - Multiple AI models training simultaneously
